@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earshot · Groww review console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+/*CORECSS*/
+:root{
+  --sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --bg:#f5f5f3;--bg-solid:#fff;--card:#fff;--ink:#111214;--muted:#6b6e76;--line:#e6e6e3;--line-strong:#d4d4d0;--chip-bg:#f0f0ed;
+  --accent:#ff5b2e;--accent-ink:#e0441a;--accent-bg:#ffe8e0;--on-accent:#fff;
+  --bad:#ff5b2e;--bad-ink:#d63c12;--muted-bar:#c9c9c4;--track:#f0f0ed;--good:#d7d7d2;
+  --fee:#b45309;--fee-bg:#fff3e0;--ok:#16834a;--ok-bg:#e3f4ea;--star:#f2a900;
+  --code-bg:#111214;--code-ink:#e5e5e5;--r-s:8px;--r-m:12px;
+  --quote:500 16px/1.5 var(--sans);--doc-h:600 18px/1.3 var(--sans);
+  --side:#121316;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.app>div{min-width:0}
+/* sidebar */
+.side{background:var(--side);color:#c9cad0;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font:600 17px var(--sans);letter-spacing:-.01em}
+.brand .mk{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.org{margin:0 6px 16px;padding:10px 12px;border-radius:10px;background:#1c1e22;font-size:12.5px;line-height:1.4}
+.org b{display:block;color:#fff;font-weight:600}
+.grp{font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#6c6f78;padding:14px 10px 6px}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px}
+.nav svg{flex:none;opacity:.75}
+.nav:hover{background:#1c1e22;color:#fff}
+.nav[aria-current=true]{background:#24262b;color:#fff}
+.nav[aria-current=true] svg{opacity:1;color:var(--accent)}
+.nav .b{margin-left:auto;font:600 11px var(--mono);padding:2px 6px;border-radius:5px;background:#2a2c31;color:#c9cad0}
+.nav .b.hot{background:var(--accent);color:#fff}
+.side .sfoot{margin-top:auto;padding:10px;font-size:12px;color:#6c6f78;line-height:1.5}
+.side .sfoot a{color:#9a9da6}
+/* main */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px 32px;background:rgba(245,245,243,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}
+.bar .r{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.main{padding:28px 32px 60px;max-width:1240px}
+.view{display:none}.view.on{display:block}
+h1{font:600 28px/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:720px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h2{font:600 15px var(--sans);margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.card h2 .lk{margin-left:auto;font-weight:500;font-size:13px}
+.card .s{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.kpi{padding:18px 20px}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.kpi b{display:block;font:600 30px/1.1 var(--sans);letter-spacing:-.03em;margin-top:8px}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.kpi.hot{background:var(--ink);color:#fff;border-color:var(--ink)}.kpi.hot span,.kpi.hot small{color:#a5a7ae}.kpi.hot b{color:var(--accent)}
+.mt{margin-top:16px}
+.pill{font:600 11px var(--mono);padding:3px 7px;border-radius:5px;background:var(--chip-bg);color:var(--muted)}
+.ghostlink{all:unset;cursor:pointer;color:var(--accent-ink);font-size:13px;font-weight:500}
+.next{display:flex;justify-content:flex-end;margin-top:20px}
+.mobnav{display:none}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g32{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}.side{display:none}
+  .mobnav{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;background:var(--side);position:sticky;top:0;z-index:6}
+  .mobnav .nav{color:#c9cad0;white-space:nowrap;font-size:13px;padding:7px 10px}
+  .mobnav .brand{padding:0 10px 0 0;font-size:15px}
+  .bar{position:static;padding:12px 16px}.main{padding:20px 16px 50px}.g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Sections">
+  <div class="brand"><span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 8.5a6 6 0 1 1 9.5 4.9c-1.3.9-2 2-2 3.6a3 3 0 0 1-5 2.2"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0"/></svg></span>Earshot</div>
+  <div class="org"><b>Groww · Play Store</b><span data-slot="n"></span> reviews · <span data-slot="window"></span></div>
+  <div class="grp">Analyse</div>
+  <button class="nav" data-v="overview" aria-current="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+  <button class="nav" data-v="themes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h7"/></svg>Themes &amp; quotes<span class="b">5</span></button>
+  <button class="nav" data-v="fees"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M11 8c3 0 3 4 0 4l4 4"/></svg>Fee confusion<span class="b" data-slot="feeN"></span></button>
+  <div class="grp">Write</div>
+  <button class="nav" data-v="pulse"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Pulse &amp; explainer</button>
+  <button class="nav" data-v="approve"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Approval<span class="b hot" id="apb">2</span></button>
+  <div class="grp">Records</div>
+  <button class="nav" data-v="notes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Notes doc<span class="b" data-slot="notesCount"></span></button>
+  <button class="nav" data-v="drafts"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email drafts<span class="b" data-slot="draftsCount"></span></button>
+  <button class="nav" data-v="log"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Approval log<span class="b" data-slot="logCount"></span></button>
+  <div class="sfoot">Milestone 5 · Facts only, no advice.<br><a href="https://github.com/__REPO__">GitHub</a> · <a href="https://github.com/__REPO__/tree/main/n8n">n8n</a> · <a href="https://github.com/__REPO__/tree/main/mcp">MCP</a></div>
+</nav>
+
+<div>
+<div class="mobnav" id="mobnav"></div>
+<div class="bar"><span class="crumb">Groww / <b id="crumb">Overview</b></span><div class="r"><span data-slot="weeks"></span><span data-slot="upload"></span></div></div>
+<div class="main">
+  <section class="view on" id="v-overview">
+    <h1>This week on the Play Store</h1>
+    <p class="lede"><span data-slot="n"></span> Groww reviews from <span data-slot="window"></span>, grouped into five themes and checked for fee confusion. Two actions are waiting for your approval.</p>
+    <div class="grid g4">
+      <div class="card kpi"><span>Reviews read</span><b data-slot="n"></b><small><span data-slot="weeksN"></span>-week window</small></div>
+      <div class="card kpi"><span>Average rating</span><b><span data-slot="avg"></span>★</b><small>across all reviews</small></div>
+      <div class="card kpi"><span>Loudest theme</span><b style="font-size:19px;line-height:1.25" data-slot="topTheme"></b><small>most 1–3★ reviews</small></div>
+      <div class="card kpi hot"><span>Fee confusion</span><b data-slot="feeN"></b><small>call one charge hidden or unclear</small></div>
+    </div>
+    <div class="grid g32 mt">
+      <div class="card"><h2>Themes <button class="ghostlink lk" data-go="themes">All themes →</button></h2><p class="s">Ranked by unhappy (1–3★) reviews</p><div data-slot="themes"></div></div>
+      <div class="grid" style="align-content:start">
+        <div class="card"><h2>Rating mix</h2><p class="s">Square-root scale so 1–3★ stay visible</p><div data-slot="mix"></div></div>
+        <div class="card"><h2>Loudest quote</h2><p class="s">Verbatim, most upvoted</p><div data-slot="quote1"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-themes">
+    <h1>Themes &amp; quotes</h1><p class="lede">Max five themes. Each review goes to the one theme its words match best. The top three get a quote each.</p>
+    <div class="grid g32"><div class="card"><h2>Themes</h2><p class="s">Bar = 1–3★ reviews</p><div data-slot="themes"></div></div>
+      <div class="card"><h2>Three real quotes</h2><p class="s">One per top theme, word for word</p><div data-slot="quotes"></div></div></div>
+    <div class="next"><button class="e-btn" data-go="fees">Next: fee confusion →</button></div>
+  </section>
+
+  <section class="view" id="v-fees">
+    <h1>Fee confusion</h1><p class="lede">A review counts when it names a charge and says it was hidden, unclear or unexpected. The charge with the most such reviews gets the explainer.</p>
+    <div class="card"><div data-slot="fees"></div></div>
+    <div class="next"><button class="e-btn" data-go="pulse">Next: pulse &amp; explainer →</button></div>
+  </section>
+
+  <section class="view" id="v-pulse">
+    <h1>Pulse &amp; explainer</h1><p class="lede">The pulse goes to the product team. The explainer is a neutral snippet support can paste. Its facts come only from Groww’s own pages.</p>
+    <div class="grid g2">
+      <div class="card"><h2>Weekly pulse <span class="pill" style="margin-left:auto"><span data-slot="words"></span>/250 words</span></h2><p class="s">Internal</p><div data-slot="pulse"></div><div data-slot="pulseTools"></div></div>
+      <div class="card"><h2>Fee explainer</h2><p class="s">Customer-facing</p><div data-slot="explainer"></div><div data-slot="explainerTools"></div></div>
+    </div>
+    <div class="next"><button class="e-btn primary" data-go="approve">Review the 2 actions →</button></div>
+  </section>
+
+  <section class="view" id="v-approve">
+    <h1>Approval</h1><p class="lede">Two MCP tool calls are queued. Nothing is written until you approve. There is no send tool.</p>
+    <div class="grid g32"><div class="card" data-slot="gate"></div><div class="card"><h2>Brief checklist <span class="pill" style="margin-left:auto" data-slot="checkCount"></span></h2><p class="s">Updates as you go</p><div data-slot="checklist"></div></div></div>
+  </section>
+
+  <section class="view" id="v-notes"><h1>Notes doc</h1><p class="lede">Append-only. One entry per approved week. The n8n version writes the same fields to a Google Doc.</p><div class="card" data-slot="notes"></div></section>
+  <section class="view" id="v-drafts"><h1>Email drafts</h1><p class="lede">Created by <code>gmail_create_draft</code>. Never sent.</p><div data-slot="drafts"></div></section>
+  <section class="view" id="v-log"><h1>Approval log</h1><p class="lede">Every approve and reject.</p><div class="card" data-slot="log"></div></section>
+</div></div>
+</div>
+
+<script>/*ENGINE*/</script>
+<script>var DATASET = /*DATA*/;</script>
+<script>/*CORE*/</script>
+<script>
+(function () {
+  var names = { overview: 'Overview', themes: 'Themes & quotes', fees: 'Fee confusion', pulse: 'Pulse & explainer', approve: 'Approval', notes: 'Notes doc', drafts: 'Email drafts', log: 'Approval log' };
+  var mob = document.getElementById('mobnav');
+  mob.innerHTML = '<span class="brand">Earshot</span>' + Object.keys(names).map(function (k) { return '<button class="nav" data-v="' + k + '">' + names[k] + '</button>'; }).join('');
+  function show(v) {
+    document.querySelectorAll('.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
+    document.querySelectorAll('.nav[data-v]').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.v === v)); });
+    document.getElementById('crumb').textContent = names[v];
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-v],[data-go]'); if (b) show(b.dataset.v || b.dataset.go); });
+  EAR.show = show;
+  EAR.onRender(function () { var d = EAR.state.decided[EAR.state.runId]; var b = document.getElementById('apb'); b.textContent = d ? '✓' : '2'; b.classList.toggle('hot', !d); });
+  EAR.analyse();
+})();
+</script>
+</body>
+</html>
