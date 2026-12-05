@@ -1,4 +1,4 @@
-# Groww Review Pulse
+# Groww Voice
 
 **Milestone 5.** An AI workflow that reads Groww's Play Store reviews, writes a weekly product pulse for the product team and a fee explainer for support, and logs both to internal tools only after a person approves.
 
@@ -7,7 +7,7 @@
 
 Product: **Groww**, the same product as Milestones 1–4 (the facts-only mutual fund assistant for PPFAS schemes).
 
-![Step 2 of the prototype: themes, quotes and fee confusion](screenshots/app_step2_insights.png)
+![Groww Voice home screen](screenshots/app_home.png)
 
 ---
 
