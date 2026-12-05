@@ -1,0 +1,209 @@
+{
+  "product": "Groww",
+  "source": "Google Play reviews",
+  "weeks": 12,
+  "window": {
+    "start": "2026-09-12",
+    "end": "2026-12-04"
+  },
+  "totalInFile": 10802,
+  "n": 10802,
+  "avgRating": 4.4,
+  "tagged": 8080,
+  "untagged": 2722,
+  "ratingMix": [
+    1089,
+    152,
+    264,
+    878,
+    8419
+  ],
+  "themes": [
+    {
+      "key": "reliability",
+      "label": "App performance & order execution",
+      "short": "lag and freezes in market hours; poor order fills",
+      "count": 401,
+      "share": 5,
+      "critical": 278,
+      "avgRating": 2.4,
+      "rank": 1,
+      "top": true
+    },
+    {
+      "key": "charges",
+      "label": "Charges & fee transparency",
+      "short": "deductions users discover only after the trade",
+      "count": 273,
+      "share": 3,
+      "critical": 185,
+      "avgRating": 2.5,
+      "rank": 2,
+      "top": true
+    },
+    {
+      "key": "support",
+      "label": "Customer support & account access",
+      "short": "scripted replies; account and KYC issues open for weeks",
+      "count": 213,
+      "share": 3,
+      "critical": 169,
+      "avgRating": 1.9,
+      "rank": 3,
+      "top": true
+    },
+    {
+      "key": "payments",
+      "label": "Withdrawals, payments & fund transfers",
+      "short": "withdrawals, refunds and US-stock transfers stuck for days",
+      "count": 176,
+      "share": 2,
+      "critical": 118,
+      "avgRating": 2.4,
+      "rank": 4,
+      "top": false
+    },
+    {
+      "key": "experience",
+      "label": "Ease of use & feature requests",
+      "short": "praise for a simple app, plus small feature asks",
+      "count": 7017,
+      "share": 87,
+      "critical": 60,
+      "avgRating": 4.9,
+      "rank": 5,
+      "top": false
+    }
+  ],
+  "topThemes": [
+    {
+      "key": "reliability",
+      "label": "App performance & order execution",
+      "short": "lag and freezes in market hours; poor order fills",
+      "count": 401,
+      "share": 5,
+      "critical": 278,
+      "avgRating": 2.4,
+      "rank": 1,
+      "top": true
+    },
+    {
+      "key": "charges",
+      "label": "Charges & fee transparency",
+      "short": "deductions users discover only after the trade",
+      "count": 273,
+      "share": 3,
+      "critical": 185,
+      "avgRating": 2.5,
+      "rank": 2,
+      "top": true
+    },
+    {
+      "key": "support",
+      "label": "Customer support & account access",
+      "short": "scripted replies; account and KYC issues open for weeks",
+      "count": 213,
+      "share": 3,
+      "critical": 169,
+      "avgRating": 1.9,
+      "rank": 3,
+      "top": true
+    }
+  ],
+  "quotes": [
+    {
+      "text": "There are a lot of bugs in this app. Ever since the introduction of US stocks, it has been showing incorrect stocks.",
+      "partial": true,
+      "id": "37255673-ca27-416f-9ef3-bffacfccfb50",
+      "rating": 1,
+      "date": "2026-11-08",
+      "helpful": 164,
+      "theme": "App performance & order execution",
+      "themeKey": "reliability"
+    },
+    {
+      "text": "I understand that taxes and other charges may apply, but the deductions were very disappointing and were not clear enough to me.",
+      "partial": true,
+      "id": "fcb0057c-a76c-492e-b953-eda2273139ef",
+      "rating": 1,
+      "date": "2026-09-19",
+      "helpful": 58,
+      "theme": "Charges & fee transparency",
+      "themeKey": "charges"
+    },
+    {
+      "text": "Worst customer care service, no reply for last few of my complaints till now",
+      "partial": false,
+      "id": "30fc6cf8-2776-4b89-b27e-78bb96f38d0b",
+      "rating": 1,
+      "date": "2026-09-21",
+      "helpful": 374,
+      "theme": "Customer support & account access",
+      "themeKey": "support"
+    }
+  ],
+  "fees": [
+    {
+      "key": "trade_charges",
+      "label": "Brokerage, DP & other charges on stock trades",
+      "mentions": 165,
+      "confused": 33,
+      "explainable": true
+    },
+    {
+      "key": "mtf_interest",
+      "label": "MTF / margin interest",
+      "mentions": 20,
+      "confused": 4,
+      "explainable": false
+    },
+    {
+      "key": "mf_charges",
+      "label": "Mutual fund exit load & other fund charges",
+      "mentions": 11,
+      "confused": 4,
+      "explainable": true
+    },
+    {
+      "key": "account_charges",
+      "label": "Account opening, AMC & DDPI charges",
+      "mentions": 7,
+      "confused": 3,
+      "explainable": false
+    }
+  ],
+  "fee": {
+    "key": "trade_charges",
+    "label": "Brokerage, DP & other charges on stock trades",
+    "problem": "brokerage, the DP charge, statutory charges and GST come out of the trade amount, so a profitable sell can credit less than expected, and users call these charges hidden",
+    "pulseLine": "brokerage, DP charge, taxes and GST come out of the trade, so they feel hidden",
+    "mentions": 165,
+    "confused": 33,
+    "quotes": [
+      {
+        "text": "Grow charges excessively high fees for F&O trading, including brokerage, platform charges, and other hidden costs. Please review your charges and try to offer more competitive pricing.",
+        "partial": true,
+        "id": "e5a26b3d-b106-4ef9-96a9-09104f4c74fb",
+        "rating": 1,
+        "date": "2026-11-09",
+        "helpful": 40
+      },
+      {
+        "text": "Hidden charges on cancelled/unexecuted orders eat up most of your F&O profit. Withdrawals take 5-7 days and support is unhelpful.",
+        "partial": true,
+        "id": "3cfb3c39-de11-43dd-baf3-ab48b1444dd6",
+        "rating": 1,
+        "date": "2026-09-13",
+        "helpful": 35
+      },
+      {
+        "text": "It was NOT because the market went down. The app deducted a huge amount of money through brokerage and other charges I feel completely disappointed and frustrated with this app.",
+        "partial": true,
+        "id": "747ccf48-50ad-43ba-8764-6067e200319c",
+        "rating": 1,
+        "date": "2026-09-26",
+        "helpful": 5
+      }
+    ]
+  }
+}

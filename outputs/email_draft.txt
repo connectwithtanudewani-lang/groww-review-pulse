@@ -1,0 +1,46 @@
+To: product-team@example.com
+Subject: Weekly Product Pulse + Customer Clarification — Groww — 4 Dec 2026
+
+Hi team,
+
+This week's product pulse is below, followed by a reusable support snippet for the charge users keep misreading. Draft only — please review before sending.
+
+━━━━━━━━ WEEKLY PRODUCT PULSE ━━━━━━━━
+
+Groww Weekly Product Pulse — week ending 4 Dec 2026
+10,802 Play Store reviews · 12 Sep – 4 Dec 2026 · avg 4.4★
+
+Top themes
+1. App performance & order execution — 401 reviews, avg 2.4★. Lag and freezes in market hours; poor order fills.
+2. Charges & fee transparency — 273 reviews, avg 2.5★. Deductions users discover only after the trade.
+3. Customer support & account access — 213 reviews, avg 1.9★. Scripted replies; account and KYC issues open for weeks.
+
+What users say
+  "There are a lot of bugs in this app. Ever since the introduction of US stocks, it has been showing incorrect stocks." — 1★
+  "I understand that taxes and other charges may apply, but the deductions were very disappointing and were not clear enough to me." — 1★
+  "Worst customer care service, no reply for last few of my complaints till now" — 1★
+
+Key observation
+632 of the 1,505 reviews rated 1–3★ sit in these three themes. Most-misread fee: brokerage, DP & other charges on stock trades (33 reviews) — brokerage, DP charge, taxes and GST come out of the trade, so they feel hidden.
+
+Action ideas
+1. Stability sprint on charts and F&O order screens; alert on order latency at market open.
+2. One owner and an in-app status for every money or account ticket; a human after two bot replies.
+3. Show the trade-charges explainer on the order screen and in Help; give support the same snippet.
+
+━━━━━━━━ SUPPORT SNIPPET (copy-paste ready) ━━━━━━━━
+
+What gets deducted when you buy or sell shares on Groww
+
+- When you sell shares from your demat account, a DP (depository participant) charge applies per sell transaction. Buy orders and intraday sells have ₹0 DP charge.
+- For a sale value of ₹100 or more, the DP charge is ₹20: ₹3.50 to the depository + ₹16.50 to Groww (₹19.75 for women investors, whose depository part is ₹3.25). Below ₹100, Groww waives its ₹16.50.
+- Brokerage is separate: ₹20 or 0.1% of the order value per executed order, whichever is lower, with a minimum of ₹5.
+- Statutory charges also apply: STT, stamp duty (on buys), exchange transaction charges and SEBI turnover charges.
+- GST at 18% is added on brokerage, DP charges, exchange transaction charges and SEBI turnover charges.
+- The exact charges for a trade appear in Stock F&O Balance → All Transactions after the bill posts at end of day, and in the contract note emailed that evening.
+
+Sources: Groww — Brokerage Charges & Pricing: https://groww.in/pricing · Groww Help — What are DP charges (depository participant charges)?: https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1
+
+Last checked: 5 Dec 2026 · Facts only, not investment advice.
+
+— Review Pulse workflow · facts only, no investment advice
