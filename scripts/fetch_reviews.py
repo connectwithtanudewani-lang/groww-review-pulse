@@ -9,6 +9,7 @@ Runs every Monday from .github/workflows/refresh-reviews.yml.
 """
 import argparse
 import csv
+import os
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -63,6 +64,7 @@ def main():
     if len(rows) < 100:
         raise SystemExit(f"Only {len(rows)} reviews collected; refusing to overwrite the CSV.")
     rows.sort(key=lambda r: r["date"], reverse=True)
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
