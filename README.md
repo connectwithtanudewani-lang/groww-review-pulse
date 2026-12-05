@@ -75,6 +75,20 @@ The brief's example, exit load, comes up in only 11 of 10,802 reviews, so the wo
 
 ---
 
+## Real n8n run (5 Dec 2026)
+
+The n8n workflow ran end to end on n8n Cloud with a real Google account. It paused for approval by email, and only after **Approve** did it append the entry to a Google Doc and create a Gmail draft. The draft was never sent.
+
+| Waiting for approval | Run succeeded after approval |
+|---|---|
+| ![n8n paused at the approval step](screenshots/n8n_waiting_for_approval.png) | ![n8n execution succeeded](screenshots/n8n_execution_success.png) |
+
+| Entry appended to the Google Doc | Gmail draft created, not sent |
+|---|---|
+| ![Google Doc entry](screenshots/n8n_google_doc_entry.png) | ![Gmail draft](screenshots/n8n_gmail_draft.png) |
+
+---
+
 ## How to run
 
 **Prototype:** open the live link. No sign-in, no install. Or open `index.html` locally.
@@ -102,8 +116,8 @@ npm run build          # rebuild outputs/, index.html and the n8n workflow from 
 | Working prototype | https://connectwithtanudewani-lang.github.io/groww-review-pulse/ |
 | Weekly product pulse | [`outputs/weekly_pulse.md`](outputs/weekly_pulse.md) |
 | Fee explainer | [`outputs/fee_explainer.md`](outputs/fee_explainer.md) |
-| Notes/Doc snippet with the appended entry | [`outputs/notes_entry.json`](outputs/notes_entry.json) · [`screenshots/app_notes_doc.png`](screenshots/app_notes_doc.png) · Google Doc: [`screenshots/n8n_google_doc_entry.png`](screenshots/) |
-| Email draft | [`outputs/email_draft.txt`](outputs/email_draft.txt) · [`screenshots/app_email_draft.png`](screenshots/app_email_draft.png) · Gmail: [`screenshots/n8n_gmail_draft.png`](screenshots/) |
+| Notes/Doc snippet with the appended entry | [`outputs/notes_entry.json`](outputs/notes_entry.json) · [`screenshots/app_notes_doc.png`](screenshots/app_notes_doc.png) · Google Doc: [`screenshots/n8n_google_doc_entry.png`](screenshots/n8n_google_doc_entry.png) |
+| Email draft | [`outputs/email_draft.txt`](outputs/email_draft.txt) · [`screenshots/app_email_draft.png`](screenshots/app_email_draft.png) · Gmail: [`screenshots/n8n_gmail_draft.png`](screenshots/n8n_gmail_draft.png) |
 | Reviews CSV | [`data/groww_reviews.csv`](data/groww_reviews.csv) (10,802 reviews, no reviewer names) |
 | Theme and fee analysis | [`outputs/review_insights.json`](outputs/review_insights.json) |
 | Source list | [Sources](#sources) below |
