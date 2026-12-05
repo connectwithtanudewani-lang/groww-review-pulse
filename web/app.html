@@ -443,10 +443,11 @@ var DATASET = /*DATA*/;
     var ins = E.analyze(DATASET.csv, { weeks: 12 });
     $('#bundled-desc').innerHTML = '<b>' + ins.totalInFile.toLocaleString('en-IN') + '</b> public Google Play reviews · ' + E.fmtRange(ins.window.start, ins.window.end) +
       '<br>Refreshed every Monday by a GitHub Action.';
-    var mx = Math.max.apply(null, ins.ratingMix);
+    var mx = Math.sqrt(Math.max.apply(null, ins.ratingMix));
     $('#mix').innerHTML = ins.ratingMix.map(function (v, i) {
-      return '<div title="' + (i + 1) + '★: ' + v + '" style="height:' + Math.max(6, 100 * v / mx) + '%;background:' + (i < 3 ? '#D9A58E' : '#B8C9BC') + '"></div>';
+      return '<div title="' + (i + 1) + '★: ' + v + '" style="height:' + Math.max(8, 100 * Math.sqrt(v) / mx) + '%;background:' + (i < 3 ? '#D9A58E' : '#B8C9BC') + '"></div>';
     }).join('');
+    $('.mixl').innerHTML = ins.ratingMix.map(function (v, i) { return '<span>' + (i + 1) + '★ · ' + v.toLocaleString('en-IN') + '</span>'; }).join('');
   }
   $('#src-bundled').addEventListener('click', function () { state.source = 'bundled'; state.csv = DATASET.csv; srcUI(); });
   $('#src-upload').addEventListener('click', function () { $('#file').click(); });
