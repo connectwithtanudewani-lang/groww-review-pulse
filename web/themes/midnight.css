@@ -1,0 +1,23 @@
+/* fonts: https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap */
+:root{
+  --sans:"Inter",system-ui,sans-serif;--display:"Space Grotesk","Inter",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--quote-font:"Inter",sans-serif;
+  --h1-weight:700;--h2-weight:700;--r-btn:12px;--r-card:20px;
+  --bg:#07080f;--ink:#f4f5fb;--ink2:#c3c7d9;--muted:#8b90a8;--faint:#5d6178;--link:#8ab4ff;
+  --hdr:rgba(7,8,15,.72);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --surface:#0f1120;--surface2:#151831;--surface3:#1e2240;--selected:#121634;
+  --grad:linear-gradient(120deg,#7c5cff 0%,#4f8cff 50%,#22d3ee 100%);
+  --grad-ring:conic-gradient(from 200deg,#7c5cff,#22d3ee,#7c5cff);
+  --grad-bad:linear-gradient(90deg,#f472b6,#fb7185);
+  --glow:0 10px 34px -8px rgba(110,100,255,.65);--glow-sm:0 4px 16px -4px rgba(110,100,255,.6);--glow-soft:0 0 0 1px rgba(124,92,255,.35),0 18px 50px -20px rgba(124,92,255,.6);
+  --on-accent:#fff;--accent-ink:#9d8bff;--accent-line:rgba(124,92,255,.6);--tag-bg:rgba(124,92,255,.16);
+  --ok:#34d399;--ok-bg:rgba(52,211,153,.12);--ok-line:rgba(52,211,153,.35);--on-ok:#04130d;
+  --bad:#fb7185;--bad-bg:rgba(251,113,133,.1);--bad-line:rgba(251,113,133,.35);
+  --fee:#fbbf24;--fee-bg:rgba(251,191,36,.08);--fee-line:rgba(251,191,36,.28);--on-fee:#1a1200;
+  --star:#fbbf24;--bar-good:#2e3563;--bar-bad:#f472b6;
+  --gate-bg:linear-gradient(180deg,rgba(124,92,255,.10),rgba(34,211,238,.04));--gate-line:rgba(124,92,255,.35);--gate-tag:rgba(251,191,36,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset;--shadow-lg:0 30px 70px -20px rgba(0,0,0,.7);
+  --glass:rgba(20,23,46,.72);--glass-line:rgba(255,255,255,.1);--ring-bg:radial-gradient(circle,#161a3a 0%,#0b0d1c 70%);
+  --hero-bg:radial-gradient(600px 380px at 78% 30%,rgba(79,140,255,.22),transparent 70%),radial-gradient(500px 360px at 12% 0%,rgba(124,92,255,.22),transparent 70%),radial-gradient(1px 1px at 20px 20px,rgba(255,255,255,.08) 1px,transparent 0) 0 0/28px 28px;
+  --code-bg:#05060c;--code-ink:#c3c7d9;--focus:rgba(124,92,255,.35);
+  --paper:#fff;--paper-ink:#1c1917;--toast:#f4f5fb;--toast-ink:#07080f;
+}

@@ -29,11 +29,23 @@ fs.writeFileSync(path.join(out, 'email_draft.txt'), 'To: ' + mail.to + '\nSubjec
 // ---------------------------------------------------------------- web app
 const safe = (s) => s.replace(/<\/(script)/gi, '<\\/$1');
 const engineSrc = fs.readFileSync(p('engine/engine.js'), 'utf8');
-let html = fs.readFileSync(p('web/app.html'), 'utf8')
-  .replace('/*ENGINE*/', () => safe(engineSrc))
-  .replace('/*DATA*/', () => safe(JSON.stringify({ csv, file: path.basename(csvPath), builtAt: new Date().toISOString().slice(0, 10) })))
-  .replace(/__REPO__/g, REPO);
+const dataJson = safe(JSON.stringify({ csv, file: path.basename(csvPath), builtAt: new Date().toISOString().slice(0, 10) }));
+const fill = (tpl) => tpl.replace('/*ENGINE*/', () => safe(engineSrc)).replace('/*DATA*/', () => dataJson).replace(/__REPO__/g, REPO);
+const themed = (name) => {
+  const css = fs.readFileSync(p(`web/themes/${name}.css`), 'utf8');
+  const font = (css.match(/fonts: (\S+)/) || [])[1];
+  return fill(fs.readFileSync(p('web/app.html'), 'utf8')
+    .replace('<!--FONTS-->', font ? `<link rel="stylesheet" href="${font}">` : '')
+    .replace('/*THEME*/', () => css));
+};
+// web/theme.txt names the chosen theme; until one is chosen the live page keeps web/legacy.html
+const chosen = fs.existsSync(p('web/theme.txt')) ? fs.readFileSync(p('web/theme.txt'), 'utf8').trim() : null;
+const html = chosen ? themed(chosen) : fill(fs.readFileSync(p('web/legacy.html'), 'utf8'));
 fs.writeFileSync(p('index.html'), html);
+if (!chosen) {
+  fs.mkdirSync(p('prototypes'), { recursive: true });
+  for (const f of fs.readdirSync(p('web/themes'))) fs.writeFileSync(p(`prototypes/${f.replace('.css', '.html')}`), themed(f.replace('.css', '')));
+}
 
 // ---------------------------------------------------------------- n8n
 if (fs.existsSync(p('scripts/build_n8n.js'))) require('./build_n8n.js')(engineSrc);

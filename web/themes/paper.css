@@ -1,0 +1,25 @@
+/* fonts: https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=JetBrains+Mono:wght@500;600&display=swap */
+:root{
+  --sans:"Inter",system-ui,sans-serif;--display:"Inter Tight","Inter",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--quote-font:"Source Serif 4",Georgia,serif;
+  --h1-weight:700;--h2-weight:700;--r-btn:10px;--r-card:16px;
+  --bg:#fafafa;--ink:#0a0a0a;--ink2:#3f3f46;--muted:#71717a;--faint:#a1a1aa;--link:#4f46e5;
+  --hdr:rgba(250,250,250,.82);--line:#e4e4e7;--line2:#d4d4d8;
+  --surface:#fff;--surface2:#f4f4f5;--surface3:#ececef;--selected:#f5f5ff;
+  --grad:linear-gradient(135deg,#4f46e5,#6366f1);
+  --grad-ring:conic-gradient(from 210deg,#4f46e5,#a5b4fc,#4f46e5);
+  --grad-bad:linear-gradient(90deg,#4f46e5,#818cf8);
+  --glow:0 8px 20px -8px rgba(79,70,229,.55);--glow-sm:0 3px 10px -3px rgba(79,70,229,.45);--glow-soft:0 0 0 1px #c7d2fe,0 12px 30px -16px rgba(79,70,229,.45);
+  --on-accent:#fff;--accent-ink:#4f46e5;--accent-line:#a5b4fc;--tag-bg:#eef2ff;
+  --ok:#059669;--ok-bg:#ecfdf5;--ok-line:#a7f3d0;--on-ok:#fff;
+  --bad:#dc2626;--bad-bg:#fef2f2;--bad-line:#fecaca;
+  --fee:#c2410c;--fee-bg:#fff7ed;--fee-line:#fed7aa;--on-fee:#fff;
+  --star:#f59e0b;--bar-good:#c7d2fe;--bar-bad:#4f46e5;
+  --gate-bg:#fff;--gate-line:#c7d2fe;--gate-tag:#fff7ed;
+  --shadow:0 1px 2px rgba(0,0,0,.04);--shadow-lg:0 24px 50px -18px rgba(24,24,27,.18),0 2px 6px rgba(0,0,0,.04);
+  --glass:rgba(255,255,255,.92);--glass-line:#e4e4e7;--ring-bg:#fff;
+  --hero-bg:linear-gradient(#e4e4e7 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#e4e4e7 1px,transparent 1px) 0 0/56px 100%;
+  --code-bg:#18181b;--code-ink:#e4e4e7;--focus:#e0e7ff;
+  --paper:#fff;--paper-ink:#18181b;--toast:#18181b;--toast-ink:#fff;
+}
+.home .bgart{opacity:.45;-webkit-mask:radial-gradient(ellipse 70% 60% at 60% 30%,#000 10%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 60% 30%,#000 10%,transparent 75%)}
+.pv-ring{box-shadow:var(--shadow-lg)}
