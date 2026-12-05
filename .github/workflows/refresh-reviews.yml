@@ -1,0 +1,39 @@
+name: Refresh reviews and pulse
+
+# Every Monday 08:00 IST: pull the last 12 weeks of Groww Play Store reviews,
+# re-run the pulse, rebuild the web app and commit the results.
+on:
+  schedule:
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/fetch_reviews.py"
+      - ".github/workflows/refresh-reviews.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install google-play-scraper==1.2.7
+      - run: python scripts/fetch_reviews.py --weeks 12 --out data/groww_reviews.csv
+      - name: Rebuild pulse, app and n8n workflow
+        run: |
+          if [ -f scripts/build.js ]; then node scripts/build.js; fi
+      - name: Commit
+        run: |
+          git config user.name "review-pulse-bot"
+          git config user.email "review-pulse-bot@users.noreply.github.com"
+          git add -A data outputs index.html n8n || true
+          git diff --cached --quiet || git commit -m "Weekly refresh: Groww reviews and pulse"
+          git push
