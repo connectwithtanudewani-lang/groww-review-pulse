@@ -59,7 +59,7 @@ const approval = 'Two actions are waiting for your approval. Nothing has been wr
 return [{ json: { notes_entry: e, email: mail.args, doc_text, approval_message: approval, pulse_mode: why.length ? 'rules' : 'llm', llm_rejected_because: why } }];`;
 
   note('About', [-680, -300], 540, 420,
-    '## Groww Review Pulse · Milestone 5\nGroww Play Store reviews → **weekly product pulse** + **fee explainer** → **you approve** → append to a Google Doc + create a Gmail draft.\n\n' +
+    '## Groww Voice · Milestone 5\nGroww Play Store reviews → **weekly product pulse** + **fee explainer** → **you approve** → append to a Google Doc + create a Gmail draft.\n\n' +
     '**Set up (5 min)**\n1. **Config**: paste your Google Doc URL and emails.\n2. Connect credentials: **Ask for approval** + **Create Gmail draft** (Gmail OAuth2), **Append to notes doc** (Google Docs OAuth2), optional **Groq Chat Model**.\n3. **Execute workflow** → approve from your inbox.\n\n' +
     'No Groq key? Deactivate **Polish pulse (LLM)**; the rules-based pulse is used.\n\nSame engine as the web app: github.com/connectwithtanudewani-lang/groww-review-pulse', '7');
   note('Steps 1-3', [120, -120], 560, 220, '### Steps 1–3 · insights → pulse → explainer\nReviews CSV (last 12 weeks, refreshed weekly) → max 5 themes, top 3, 3 verbatim quotes, the most-misread fee → ≤250-word pulse → ≤6-bullet explainer with 2 official Groww links and *Last checked*.');
@@ -113,7 +113,7 @@ return [{ json: { notes_entry: e, email: mail.args, doc_text, approval_message: 
   link('Approved?', 'MCP · Append to notes doc', 'main', 0); link('Approved?', 'Rejected: nothing written', 'main', 1);
   link('MCP · Append to notes doc', 'MCP · Create Gmail draft'); link('MCP · Create Gmail draft', 'Done');
 
-  const wf = { name: 'Groww Review Pulse — weekly pulse + fee explainer (approval-gated)', nodes, connections: conns,
+  const wf = { name: 'Groww Voice — weekly pulse + fee explainer (approval-gated)', nodes, connections: conns,
     pinData: {}, settings: { executionOrder: 'v1' }, meta: { templateCredsSetupCompleted: false }, tags: [] };
   fs.mkdirSync(path.join(ROOT, 'n8n'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'n8n', 'groww_review_pulse.workflow.json'), JSON.stringify(wf, null, 2) + '\n');

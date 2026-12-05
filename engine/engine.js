@@ -1,4 +1,4 @@
-/* Review Pulse engine — one file, three hosts.
+/* Groww Voice engine — one file, three hosts.
  *
  * The same code runs in the web app (inlined by scripts/build.js), in the n8n Code nodes
  * (inlined by scripts/build_n8n.js) and in Node (CLI, MCP server, tests).
@@ -428,7 +428,7 @@ var ReviewPulse = (function () {
     var body = 'Hi team,\n\nThis week\'s product pulse is below, followed by a reusable support snippet for the charge users keep misreading. Draft only — please review before sending.\n\n' +
       '━━━━━━━━ WEEKLY PRODUCT PULSE ━━━━━━━━\n\n' + plain(pulse.markdown) + '\n\n' +
       '━━━━━━━━ SUPPORT SNIPPET (copy-paste ready) ━━━━━━━━\n\n' + (explainer ? plain(explainer.markdown) : 'No fee snippet this week.') +
-      '\n\n— Review Pulse workflow · facts only, no investment advice';
+      '\n\n— Groww Voice workflow · facts only, no investment advice';
     return [
       { tool: 'notes_append_entry', why: 'Append this week\'s entry to the product notes doc', args: entry },
       { tool: 'gmail_create_draft', why: 'Create an email draft (never sent)', args: { to: opts.to || 'product-team@example.com', subject: subject, body: body } }
