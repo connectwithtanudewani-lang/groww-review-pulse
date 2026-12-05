@@ -34,6 +34,6 @@ jobs:
         run: |
           git config user.name "review-pulse-bot"
           git config user.email "review-pulse-bot@users.noreply.github.com"
-          git add -A data outputs index.html n8n || true
+          for f in data outputs index.html n8n; do [ -e "$f" ] && git add -A "$f"; done
           git diff --cached --quiet || git commit -m "Weekly refresh: Groww reviews and pulse"
           git push
